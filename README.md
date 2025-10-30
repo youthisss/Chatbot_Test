@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Proyek Chatbot AI (Next.js & Gemini)
 
-## Getting Started
+Ini adalah aplikasi chatbot sederhana yang dibangun menggunakan Next.js (App Router), Tailwind CSS, dan didukung oleh Google Gemini API.
 
-First, run the development server:
+## Fitur
 
+* Antarmuka obrolan yang bersih dan responsif.
+* Integrasi backend dengan Google Gemini API.
+* Penanganan state *loading* saat AI sedang merespons.
+* Penanganan kunci API yang aman menggunakan Next.js API Routes.
+
+## Teknologi yang Digunakan
+
+* **Next.js** (App Router)
+* **React**
+* **Tailwind CSS**
+* **TypeScript**
+* **Google Gemini API** (`@google/genai`)
+
+## Persiapan dan Instalasi
+
+Untuk menjalankan proyek ini di komputer lokal Anda, ikuti langkah-langkah berikut:
+
+### 1. Kloning Repositori
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/NAMA-ANDA/NAMA-REPO-ANDA.git
+cd NAMA-REPO-ANDA
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Instalasi Dependensi
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Instal semua paket yang dibutuhkan oleh proyek.
+```bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Atur Kunci API (Penting)
 
-## Learn More
+Anda harus memiliki kunci API dari Google AI Studio.
 
-To learn more about Next.js, take a look at the following resources:
+1. Buat file baru di root folder proyek bernama `.env.local`
+2. Tambahkan kunci API Anda ke dalam file tersebut:
+```
+GEMINI_API_KEY="AIzaSy...KUNCI_API_ANDA"
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Jalankan Server Pengembangan
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Setelah instalasi dan pengaturan `.env.local` selesai, jalankan server:
+```bash
+npm run dev
+```
 
-## Deploy on Vercel
+Buka http://localhost:3000 di browser Anda untuk melihat hasilnya.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Struktur Proyek
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* `app/page.tsx`: Komponen utama UI (frontend React).
+* `app/api/chat/route.ts`: Endpoint API (backend) yang aman untuk memanggil Gemini API.
+* `.env.local`: Menyimpan kunci API (dijaga kerahasiaannya).
